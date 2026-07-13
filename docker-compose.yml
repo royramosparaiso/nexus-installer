@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: nexus-postgres
+    environment:
+      POSTGRES_USER: console
+      POSTGRES_PASSWORD: console
+      POSTGRES_DB: nexus_console
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U console -d nexus_console"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  console:
+    image: ghcr.io/royramosparaiso/nexus-console:${NEXUS_VERSION:-0.6.0}
+    container_name: nexus-console
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CONSOLE_ENV: local
+      CONSOLE_DATABASE_URL: postgresql+asyncpg://console:console@postgres:5432/nexus_console
+      CONSOLE_LOCAL_MODE: "true"
+      CONSOLE_DATA_DIR: /var/lib/nexus-console
+      CONSOLE_DEPLOYMENTS_DIR: /var/lib/nexus-console/deployments
+      CONSOLE_LOCAL_PLATFORM_IMAGE: ghcr.io/royramosparaiso/nexus-platform:${NEXUS_VERSION:-0.6.0}
+      CONSOLE_WEBHOOK_URL: http://console:7000/_platform/notify
+    ports:
+      - "${CONSOLE_PORT:-7000}:7000"
+    volumes:
+      - console_data:/var/lib/nexus-console
+      # Mount host Docker socket so the local deployer can start Platform containers.
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:7000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  postgres_data:
+  console_data:

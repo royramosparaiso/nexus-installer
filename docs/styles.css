@@ -1,0 +1,279 @@
+/* Nexus OS landing — Nexus palette (Hydra Teal). Satoshi from Fontshare.
+   1 accent + neutrals. No decorative imagery. */
+
+:root {
+  /* Light mode (Nexus) */
+  --bg:        #F7F6F2;
+  --surface:   #F9F8F5;
+  --surface-2: #FBFBF9;
+  --border:    #D4D1CA;
+  --text:      #28251D;
+  --text-muted:#7A7974;
+  --text-faint:#BAB9B4;
+  --primary:   #01696F;
+  --primary-hover: #0C4E54;
+
+  --font: 'Satoshi', system-ui, -apple-system, sans-serif;
+
+  --measure: 62ch;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #171614;
+    --surface:   #1C1B19;
+    --surface-2: #201F1D;
+    --border:    #393836;
+    --text:      #CDCCCA;
+    --text-muted:#797876;
+    --text-faint:#5A5957;
+    --primary:   #4F98A3;
+    --primary-hover: #227F8B;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s ease;
+}
+a:hover { border-bottom-color: currentColor; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .92em;
+}
+
+/* ── header ─────────────────────────────────────────────────────────── */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+  color: var(--text);
+  border: none;
+}
+.logo svg { color: var(--primary); }
+
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.site-header nav a {
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+
+/* ── hero ───────────────────────────────────────────────────────────── */
+main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 4rem);
+  max-width: 780px;
+}
+
+.eyebrow {
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 1.2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.08;
+  font-weight: 700;
+  margin: 0 0 1.4rem;
+  letter-spacing: -.02em;
+}
+
+.lede {
+  font-size: 1.18rem;
+  color: var(--text-muted);
+  max-width: var(--measure);
+  margin: 0 0 2.6rem;
+}
+
+/* ── install line ───────────────────────────────────────────────────── */
+.install-line {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .95rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .94rem;
+  overflow-x: auto;
+}
+.install-line .prompt { color: var(--text-faint); user-select: none; }
+.install-line code {
+  flex: 1;
+  white-space: nowrap;
+  color: var(--text);
+  background: none;
+}
+
+#copy-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: .35rem .75rem;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+#copy-btn:hover { color: var(--primary); border-color: var(--primary); }
+#copy-btn.copied { color: var(--primary); border-color: var(--primary); }
+
+.install-hint {
+  font-size: .88rem;
+  color: var(--text-muted);
+  margin: .8rem 0 0;
+}
+
+/* ── sections ───────────────────────────────────────────────────────── */
+.section {
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  border-top: 1px solid var(--border);
+}
+.section.alt {
+  margin: 0 calc(-1 * clamp(1rem, 4vw, 3rem));
+  padding-left: clamp(1rem, 4vw, 3rem);
+  padding-right: clamp(1rem, 4vw, 3rem);
+  background: var(--surface);
+}
+.section h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  margin: 0 0 2.5rem;
+}
+.section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 .5rem;
+}
+
+/* ── grid ───────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+.grid p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 34ch;
+}
+
+/* ── steps ──────────────────────────────────────────────────────────── */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2rem;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.steps .num {
+  font-family: ui-monospace, monospace;
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.steps p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: var(--measure);
+}
+
+/* ── principles ─────────────────────────────────────────────────────── */
+.principles ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.1rem;
+  max-width: var(--measure);
+}
+.principles li {
+  padding-left: 1.4rem;
+  position: relative;
+  color: var(--text-muted);
+}
+.principles li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7em;
+  width: .5rem;
+  height: 1px;
+  background: var(--primary);
+}
+.principles strong { color: var(--text); font-weight: 500; }
+
+/* ── cta ────────────────────────────────────────────────────────────── */
+.cta { text-align: left; }
+.cta .install-line { max-width: 640px; margin-top: 1rem; }
+.cta .fine {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: .88rem;
+  max-width: var(--measure);
+}
+
+/* ── footer ─────────────────────────────────────────────────────────── */
+footer {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 3rem clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+footer p { margin: .3rem 0; }
+footer .fine { color: var(--text-faint); font-size: .82rem; }
+
+/* ── responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .site-header nav a[href="#what"],
+  .site-header nav a[href="#how"] { display: none; }
+  .install-line { font-size: .82rem; padding: .8rem .9rem; }
+  #copy-btn { padding: .3rem .6rem; }
+  .steps li { grid-template-columns: 44px 1fr; gap: 1rem; }
+}
